@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace ART.Web.Models
 {
@@ -17,7 +18,7 @@ namespace ART.Web.Models
 
         public int Height { get; set; }
 
-        public string ImagePath { get; set; } = string.Empty;
+        public List<ArtworkImage> Images { get; set; } = new();
 
         public ArtworkStatus Status { get; set; }
 

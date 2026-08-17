@@ -40,10 +40,6 @@ namespace ART.Web.Data.Migrations
                     b.Property<int>("Height")
                         .HasColumnType("int");
 
-                    b.Property<string>("ImagePath")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -61,6 +57,31 @@ namespace ART.Web.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Artworks");
+                });
+
+            modelBuilder.Entity("ART.Web.Models.ArtworkImage", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ArtworkId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ImagePath")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ArtworkId");
+
+                    b.ToTable("ArtworkImages");
                 });
 
             modelBuilder.Entity("ART.Web.Models.Reservation", b =>
@@ -290,6 +311,17 @@ namespace ART.Web.Data.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("ART.Web.Models.ArtworkImage", b =>
+                {
+                    b.HasOne("ART.Web.Models.Artwork", "Artwork")
+                        .WithMany("Images")
+                        .HasForeignKey("ArtworkId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Artwork");
+                });
+
             modelBuilder.Entity("ART.Web.Models.Reservation", b =>
                 {
                     b.HasOne("ART.Web.Models.Artwork", "Artwork")
@@ -350,6 +382,11 @@ namespace ART.Web.Data.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ART.Web.Models.Artwork", b =>
+                {
+                    b.Navigation("Images");
                 });
 #pragma warning restore 612, 618
         }

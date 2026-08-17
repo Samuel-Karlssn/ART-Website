@@ -24,5 +24,7 @@ namespace ART.Web.Data
         public DbSet<Artwork> Artworks { get; set; } = null!;
 
         public DbSet<Reservation> Reservations { get; set; } = null!;
+
+        public DbSet<ArtworkImage> ArtworkImages { get; set; } = null!;
     }
 }
